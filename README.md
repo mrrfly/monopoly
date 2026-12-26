@@ -1,75 +1,75 @@
 # Monopoli Dunia
 
-Permainan papan Monopoli berbasis web yang mengikuti aturan standar resmi, dibangun dengan **Bun**, **React 19**, **TypeScript**, dan **Tailwind CSS v4**. Bisa dimainkan lokal (2–6 pemain) maupun solo melawan AI Bot, serta dapat di-install sebagai PWA dan dimainkan secara offline.
+A browser-based Monopoly-inspired board game built with **Bun**, **React 19**, **TypeScript**, and **Tailwind CSS v4**. Play locally with 2–6 players or take on AI opponents. The game is installable as a Progressive Web App (PWA) and supports offline play.
 
-![Tampilan Papan Monopoli Dunia](docs/screenshots/board.png)
+![Monopoli Dunia game board](docs/screenshots/board.png)
 
-## Fitur Utama
+## Features
 
-- **Aturan Standar Resmi**: 40 petak (22 properti dalam 8 grup warna, 4 transportasi, 2 utilitas, pajak, Kesempatan, Dana Umum, 4 sudut), gaji MULAI $200, 3× kembar masuk Penjara, lelang wajib, sewa monopoli 2×, bangun & jual merata (*even building*), batas stok Bank (32 Rumah & 12 Hotel), gadai +10% bunga, perdagangan aset, penyelesaian utang, dan kebangkrutan.
-- **3 Pilihan Peta**:
-  - **Peta Dunia**: 22 negara ikonik dunia & 4 bandara internasional.
-  - **Nusantara & Asia**: Destinasi Indonesia & kota besar Asia (Jogja, Bandung, Lombok, Bali, Raja Ampat, Jakarta, Singapura, Seoul, Tokyo).
-  - **Galaksi Masa Depan**: Koloni planet, bulan, nebula, dan 4 Starport.
-- **5 Jenis Dadu 3D (Kosmetik, VFX & Audio Khusus)**: Gading Klasik, Emas Sultan (efek koin emas), Kristal Es (badai salju & es), Naga Api (ledakan api & bara), dan Neon Cyber (sambaran petir).
-- **Kontrol Dadu**: Pilihan **Acak / Ganjil / Genap** serta **Power Gauge** (tekan & tahan tombol lempar dadu untuk mengarahkan zona lemparan).
-- **AI Bot & Negosiasi Trade**: Bot bermain otomatis (beli, lelang, bangun, gadai, penjara) serta mengevaluasi kewajaran penawaran trade dan memberikan *counter-offer*.
-- **Audio & Musik Latar (Web Audio API)**: Efek suara untuk tiap aksi + musik latar otomatis sesuai tema peta, tanpa file audio eksternal.
-- **PWA & Mobile-Friendly**: Mendukung *Add to Home Screen*, cache offline via Service Worker, tema **Light / Dark**, bahasa **ID / EN**, modal **Panduan & Legenda**, serta *auto-save* `localStorage`.
+- **Classic board-game rules:** 40 spaces, including 22 properties across 8 color groups, 4 airports, 2 utilities, taxes, Chance, Community Chest, and the four corner spaces. Includes $200 for passing Start, three doubles sending a player to Jail, mandatory auctions for declined properties, double base rent for a complete color group, even building and selling, limited Bank supplies (32 houses and 12 hotels), mortgages with 10% interest, trading, debt resolution, and bankruptcy.
+- **Three themed maps:**
+  - **World Map:** 22 iconic countries and 4 international airports.
+  - **Archipelago & Asia:** Indonesian destinations and major Asian cities, including Yogyakarta, Bandung, Lombok, Bali, Raja Ampat, Jakarta, Singapore, Seoul, and Tokyo.
+  - **Future Galaxy:** Planetary colonies, moons, nebulae, and 4 starports.
+- **Five 3D dice skins:** Classic Ivory, Sultan Gold, Ice Crystal, Fire Dragon, and Cyber Neon, each with its own visual effects and audio.
+- **Dice controls:** Choose any, odd, or even results, and use the press-and-hold power gauge to influence a roll.
+- **AI opponents and trading:** Bots can buy, bid, build, mortgage, and manage Jail turns. Trade offers are evaluated, with counteroffers when appropriate.
+- **Sound and music:** Action sound effects and map-themed background music are synthesized with the Web Audio API; no external audio files are required.
+- **PWA and mobile support:** Installable to your home screen, offline caching through a service worker, responsive mobile controls, light and dark themes, Indonesian and English UI, an in-game guide, and automatic game saving in `localStorage`.
 
 <details>
-<summary>Lihat cuplikan Lobby & Tampilan Mobile</summary>
+<summary>Lobby and mobile screenshots</summary>
 
-![Lobby Setup](docs/screenshots/lobby.png)
+![New game lobby](docs/screenshots/lobby.png)
 
-![Tampilan Mobile](docs/screenshots/mobile.png)
+![Mobile gameplay](docs/screenshots/mobile.png)
 
 </details>
 
-## Prasyarat
+## Requirements
 
-- [Bun](https://bun.sh) v1.2+ (dikembangkan pada Bun v1.5.0)
+- [Bun](https://bun.sh/) v1.2 or later (developed with Bun v1.5.0)
 
-## Cara Menjalankan
+## Getting started
+
+Install dependencies and start the development server:
 
 ```bash
-# 1. Pasang dependensi
 bun install
-
-# 2. Jalankan server development (hot reload)
 bun run dev
 ```
 
-Buka **`http://localhost:3000`** di browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Skrip Tersedia
+## Available scripts
 
-| Perintah | Keterangan |
-| :--- | :--- |
-| `bun run dev` | Menjalankan server development Bun (`--hot`) di port `3000` |
-| `bun run start` | Menjalankan server dalam mode produksi |
-| `bun run build` | Mem-build bundle produksi ke folder `dist/` |
-| `bun test` | Menjalankan 17 unit test engine aturan Monopoli |
-| `bun run typecheck` | Pengecekan tipe TypeScript (`tsc --noEmit`) |
+| Command | Description |
+| --- | --- |
+| `bun run dev` | Start the Bun development server with hot reload on port 3000. |
+| `bun run start` | Start the server in production mode. |
+| `bun run build` | Build the production bundle into `dist/`. |
+| `bun test` | Run the game-engine unit tests. |
+| `bun run typecheck` | Check TypeScript types without emitting files. |
 
-## Struktur Proyek
+## Project structure
 
 ```text
-├── public/                 # Aset PWA (manifest.webmanifest, sw.js, icon.svg)
+├── public/                 # PWA assets: manifest, service worker, and icon
 ├── src/
-│   ├── data/               # Data 40 petak, 3 peta, 32 kartu, dan 5 desain dadu 3D
-│   ├── engine/             # Pure TypeScript state machine, aturan resmi, AI Bot & unit test
+│   ├── data/               # Board spaces, maps, cards, and dice skins
+│   ├── engine/             # Game state, rules, AI, and unit tests
 │   ├── components/
-│   │   ├── board/          # Papan 11×11, petak, dadu 3D + VFX lemparan
-│   │   ├── hud/            # Sidebar pemain & riwayat permainan
-│   │   └── modals/         # Title Deed, Lelang, Kartu, Kelola, Trade, Konfirmasi, Panduan
-│   ├── hooks/              # State game, animasi langkah, feedback aksi, & PWA install prompt
-│   ├── i18n/               # Terjemahan ID / EN
-│   ├── utils/              # Synthesizer SFX, BGM, kontrol dadu, & tema Light/Dark
-│   └── server.ts           # HTTP server Bun.serve
-└── .github/workflows/      # CI otomatis (typecheck, test, build)
+│   │   ├── board/          # Board, spaces, dice, and roll effects
+│   │   ├── hud/            # Player sidebar and game history
+│   │   └── modals/         # Property, auction, card, trade, and help dialogs
+│   ├── hooks/              # Game state and PWA installation hooks
+│   ├── i18n/               # Indonesian and English translations
+│   ├── utils/              # Sound, music, dice controls, and theme utilities
+│   └── server.ts           # Bun HTTP server
+├── scripts/                # Production build script
+└── .github/workflows/      # CI: typecheck, tests, and production build
 ```
 
-## Lisensi
+## License
 
-[MIT](LICENSE)
+This project is licensed under the [MIT License](LICENSE).
