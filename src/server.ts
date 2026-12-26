@@ -1,11 +1,15 @@
 import index from "./index.html";
 
 const port = Number(process.env.PORT ?? 3000);
+const hostname = process.env.HOST ?? "0.0.0.0";
+const enableHmr = process.env.BUN_HMR === "1";
+
 const publicFile = (name: string) =>
   Bun.file(new URL(`../public/${name}`, import.meta.url));
 
 const server = Bun.serve({
   port,
+  hostname,
   routes: {
     "/manifest.webmanifest": () =>
       new Response(publicFile("manifest.webmanifest"), {
@@ -31,10 +35,12 @@ const server = Bun.serve({
       }),
     "/*": index,
   },
-  development: process.env.NODE_ENV !== "production" && {
-    hmr: true,
-    console: true,
-  },
+  development: enableHmr
+    ? {
+        hmr: true,
+        console: true,
+      }
+    : false,
 });
 
 console.log(`Monopoli Dunia berjalan di ${server.url}`);
