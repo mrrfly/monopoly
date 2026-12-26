@@ -1,0 +1,29 @@
+{
+  "name": "monopoli-dunia",
+  "version": "1.0.0",
+  "description": "Permainan papan Monopoli berbasis web mengikuti aturan standar resmi dengan 3 peta dunia, dadu 3D, AI Bot, dan dukungan PWA.",
+  "license": "MIT",
+  "keywords": ["monopoly", "board-game", "bun", "react", "tailwindcss", "pwa"],
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot src/server.ts",
+    "start": "NODE_ENV=production bun src/server.ts",
+    "build": "bun build ./src/index.html --outdir=dist --minify --plugins=bun-plugin-tailwind && cp public/sw.js public/icon.svg public/manifest.webmanifest dist/",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "bun-plugin-tailwind": "^0.1.2",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0"
+  }
+}
