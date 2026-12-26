@@ -67,7 +67,7 @@ Buka **`http://localhost:3000`** di browser.
 │   ├── i18n/               # Terjemahan ID / EN
 │   ├── utils/              # Synthesizer SFX, BGM, kontrol dadu, & tema Light/Dark
 │   └── server.ts           # HTTP server Bun.serve
-└── .github/workflows/      # CI (typecheck, test, build) & deploy GitHub Pages
+└── .github/workflows/      # CI otomatis (typecheck, test, build)
 ```
 
 ## Lisensi
